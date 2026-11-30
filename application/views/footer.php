@@ -167,6 +167,7 @@
                     <li><a class="boss-footer-link" href="<?= site_url('catalog/detail'); ?>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Katalog sparepart</a></li>
                     <li><a class="boss-footer-link" href="<?= site_url('catalog') . '#tentang-kami'; ?>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Tentang kami</a></li>
                     <li><a class="boss-footer-link" href="<?= site_url('catalog') . '#artikel'; ?>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Artikel & informasi</a></li>
+                    <li><a class="boss-footer-link" href="<?= site_url('catalog') . '#companyProfilePreview'; ?>"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>Company Profile</a></li>
                 </ul>
             </div>
 

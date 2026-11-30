@@ -12,6 +12,7 @@
             <div class="ms-auto d-flex flex-column flex-lg-row align-items-start align-items-lg-center gap-3 py-3 py-lg-0">
                 <a class="text-light text-decoration-none" href="<?= site_url('catalog') ?>#tentang-kami">Tentang Kami</a>
                 <a class="text-light text-decoration-none" href="<?= site_url('catalog') ?>#artikel">Artikel</a>
+                <a class="text-light text-decoration-none" href="<?= site_url('catalog') . '#companyProfilePreview'; ?>">Company Profile</a>
                 <a href="<?= site_url('admin') ?>" class="btn btn-warning fw-bold"><i class="fa-solid fa-lock me-1"></i> Admin Dashboard</a>
             </div>
         </div>
