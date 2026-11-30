@@ -32,7 +32,7 @@
                     <div class="catalog-sparepart-footer">
                         <h6 class="text-primary fw-bold mb-3">Rp <?= number_format($row->price, 0, ',', '.'); ?></h6>
                         <span class="catalog-sparepart-description">Deskripsi</span>
-                        <a href="https://api.whatsapp.com/send?phone=6282224231983&text=Halo%20Boss%20Spare%20Part,%20saya%20mau%20pesan%20part:%20<?= urlencode($row->part_name . ' (' . $row->part_number . ')'); ?>" target="_blank" class="btn btn-sm btn-success fw-bold"><i class="fa-brands fa-whatsapp me-1"></i> Tanya </a>
+                        <a href="<?= site_url('catalog/inquiry') . '?' . http_build_query(array('message' => 'Halo Admin Boss Spareparts, saya ingin bertanya dan memesan sparepart berikut: ' . $row->part_name . ' (Part Number: ' . $row->part_number . '). Mohon info ketersediaan dan harga. Terima kasih.')); ?>" class="btn btn-sm btn-success fw-bold"><i class="fa-brands fa-whatsapp me-1"></i> Tanya </a>
                     </div>
                 </div>
             </div>

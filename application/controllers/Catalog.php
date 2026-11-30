@@ -40,14 +40,61 @@ class Catalog extends CI_Controller {
         $this->load->view('footer');
     }
 
+    public function inquiry() {
+        $data['customer_name'] = '';
+        $data['whatsapp'] = '';
+        $data['message'] = trim((string) $this->input->get('message', TRUE));
+        if ($data['message'] === '') {
+            $data['message'] = 'Halo Admin Boss Spareparts, saya ingin bertanya mengenai ketersediaan sparepart. Mohon dibantu informasi produk dan harganya. Terima kasih.';
+        }
+        $data['error'] = '';
+
+        $this->render_inquiry_form($data);
+    }
+
     public function send_inquiry() {
+        $this->load->library('form_validation');
+        $this->form_validation->set_rules('customer_name', 'Nama', 'required|trim|max_length[100]');
+        $this->form_validation->set_rules('whatsapp', 'Nomor WhatsApp', 'required|trim|min_length[8]|max_length[20]|regex_match[/^[0-9+(). -]+$/]');
+        $this->form_validation->set_rules('message', 'Pesan', 'required|trim|max_length[2000]');
+
         $data = array(
-            'customer_name' => $this->input->post('customer_name'),
-            'whatsapp' => $this->input->post('whatsapp'),
-            'message' => $this->input->post('message')
+            'customer_name' => $this->input->post('customer_name', TRUE),
+            'whatsapp' => $this->input->post('whatsapp', TRUE),
+            'message' => $this->input->post('message', TRUE),
+            'error' => ''
         );
-        $this->Sparepart_model->insert_inquiry($data);
-        $this->session->set_flashdata('success', 'Pesan inquiry berhasil dikirim via sistem!');
-        redirect('catalog');
+
+        if (!$this->form_validation->run()) {
+            $data['error'] = 'Mohon periksa kembali nama, nomor WhatsApp, dan pesan Anda.';
+            $this->render_inquiry_form($data);
+            return;
+        }
+
+        $inquiry_data = array(
+            'customer_name' => trim($data['customer_name']),
+            'whatsapp' => trim($data['whatsapp']),
+            'message' => trim($data['message'])
+        );
+
+        if (!$this->Sparepart_model->insert_inquiry($inquiry_data)) {
+            $database_error = $this->db->error();
+            log_message('error', 'Unable to save customer inquiry: ' . $database_error['message']);
+            $data['error'] = 'Pesan belum berhasil disimpan. Silakan coba kembali beberapa saat lagi.';
+            $this->render_inquiry_form($data);
+            return;
+        }
+
+        $whatsapp_message = 'Halo Admin Boss Spareparts, saya ' . $inquiry_data['customer_name']
+            . '. Nomor WhatsApp saya: ' . $inquiry_data['whatsapp']
+            . '. ' . $inquiry_data['message'];
+        redirect('https://wa.me/6282224231983?text=' . rawurlencode($whatsapp_message));
+    }
+
+    private function render_inquiry_form($data) {
+        $this->load->view('template');
+        $this->load->view('header');
+        $this->load->view('inquiry_view', $data);
+        $this->load->view('footer');
     }
 }
