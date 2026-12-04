@@ -489,6 +489,11 @@
     });
 </script>
 
+<!-- Daftar Produk Baru-->
+
+
+
+
 <!-- Articles -->
 <section id="artikel" class="container my-5 text-center">
     <h2 class="fw-bold mb-4">Artikel & Informasi</h2>
