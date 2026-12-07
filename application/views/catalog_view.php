@@ -1,9 +1,41 @@
 <!-- Hero Section -->
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap');
+
+    .hero .hero-title {
+        font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        font-weight: 800;
+        letter-spacing: -.035em;
+        line-height: 1.15;
+        text-shadow: 0 3px 15px rgba(80, 0, 30, .24);
+    }
+
+    .animated-cta-button {
+        transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease;
+    }
+
+    .animated-cta-button:hover,
+    .animated-cta-button:focus-visible {
+        background-color: #ffda44;
+        box-shadow: 0 .65rem 1.4rem rgba(33, 37, 41, .24), 0 0 .8rem rgba(255, 193, 7, .45);
+        transform: translateY(-4px) scale(1.04);
+    }
+
+    .animated-cta-button:active {
+        transform: translateY(-1px) scale(.99);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animated-cta-button {
+            transition: none;
+        }
+    }
+</style>
 <header class="hero text-center">
     <div class="container">
-        <h1 class="display-4 fw-bold">Pusat Suku Cadang Alat Berat & Diesel Terlengkap No 1 Indonesia</h1>
+        <h1 class="hero-title display-4 fw-bold">Pusat Suku Cadang Alat Berat & Diesel Terlengkap No 1 Indonesia</h1>
         <p class="lead text-light mb-4">menyediakan suku cadang untuk alat berat dan mesin diesel</p>
-        <a href="<?= site_url('catalog/detail') ?>" class="btn btn-warning btn-lg fw-bold px-4">Lihat Katalog Sparepart</a>
+        <a href="<?= site_url('catalog/detail') ?>" class="animated-cta-button btn btn-warning btn-lg fw-bold px-4">Lihat Katalog Sparepart</a>
     </div>
 </header>
 
@@ -186,6 +218,64 @@
         transform: rotateY(82deg);
     }
 
+    #produk .product-category-link {
+        gap: .55rem;
+        min-height: 132px;
+        padding: .65rem .35rem;
+        border-radius: 1rem;
+        transition: background-color .2s ease, transform .2s ease;
+    }
+
+    #produk .product-category-link:hover,
+    #produk .product-category-link:focus-visible {
+        background-color: #fff3f8;
+        transform: translateY(-4px);
+    }
+
+    #produk .product-category-link:focus-visible {
+        outline: 2px solid #fd008b;
+        outline-offset: 2px;
+    }
+
+    #produk .product-category-icon {
+        display: inline-flex;
+        width: 86px;
+        height: 86px;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        background: linear-gradient(140deg, var(--category-color), #fd008b 82%);
+        box-shadow: 0 5px 14px rgba(220, 53, 69, .2), 0 0 0 1px rgba(220, 53, 69, .12);
+        color: #fff;
+        transition: box-shadow .2s ease, transform .2s ease;
+    }
+
+    #produk .product-category-icon i {
+        font-size: 1.65rem;
+        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .18));
+    }
+
+    #produk .product-category-link:hover .product-category-icon,
+    #produk .product-category-link:focus-visible .product-category-icon {
+        box-shadow: 0 8px 18px rgba(220, 53, 69, .3), 0 0 0 3px rgba(253, 0, 139, .12);
+        transform: scale(1.06);
+    }
+
+    #produk .product-category-label {
+        max-width: 130px;
+        color: #343a40;
+        font-size: .64rem;
+        line-height: 1.3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        #produk .product-category-link,
+        #produk .product-category-icon {
+            transition: none;
+        }
+    }
+
     .company-profile-preview-status {
         position: absolute;
         z-index: 2;
@@ -249,7 +339,7 @@
                 <p class="text-dark fw-bold text-uppercase small mb-2">Company Profile Boss Spareparts</p>
                 <h2 class="fw-bold mb-3">Kenali Boss Spareparts Lebih Dekat</h2>
                 <p class="text-muted mb-4">Lihat company profile kami untuk mengetahui informasi perusahaan, layanan, produk, serta dukungan suku cadang alat berat dan mesin diesel.</p>
-                <a class="btn btn-warning text-dark btn-lg fw-bold px-4"
+                <a class="animated-cta-button btn btn-warning text-dark btn-lg fw-bold px-4"
                    href="<?= base_url('assets/pdf_assets/' . rawurlencode('Katalog Boss Spareparts Final.pdf')); ?>"
                    download="Katalog Boss Spareparts.pdf">
                     <i class="fa-solid fa-download me-2" aria-hidden="true"></i>Download Company Profile
@@ -489,10 +579,41 @@
     });
 </script>
 
-<!-- Daftar Produk Baru-->
-
-
-
+<!-- Daftar Produk -->
+<?php
+$product_categories = array(
+    array('name' => 'Kelistrikan (Electrical)', 'icon' => 'fa-bolt', 'color' => '#fd008b'),
+    array('name' => 'Filter (Filtrasi)', 'icon' => 'fa-filter', 'color' => '#f97316'),
+    array('name' => 'Sistem Hidrolik & Pompa Beton', 'icon' => 'fa-water', 'color' => '#0d6efd'),
+    array('name' => 'Mesin (Engine) & Pendingin', 'icon' => 'fa-gear', 'color' => '#dc3545'),
+    array('name' => 'Lifting, Rigging & Tools', 'icon' => 'fa-truck-ramp-box', 'color' => '#8b5cf6'),
+    array('name' => 'Bearing & Seal', 'icon' => 'fa-circle-dot', 'color' => '#e11d48'),
+    array('name' => 'Undercarriage & Fastener', 'icon' => 'fa-link', 'color' => '#64748b'),
+    array('name' => 'Sistem Pengereman (Brake System)', 'icon' => 'fa-circle-stop', 'color' => '#b91c1c'),
+    array('name' => 'Transmisi & Kopling (Drivetrain)', 'icon' => 'fa-gears', 'color' => '#eab308'),
+    array('name' => 'Attachment & Ground Engaging Tools (GET)', 'icon' => 'fa-screwdriver-wrench', 'color' => '#16a34a'),
+    array('name' => 'Konstruksi & Prestressing', 'icon' => 'fa-building', 'color' => '#6366f1'),
+    array('name' => 'Pengelasan (Welding)', 'icon' => 'fa-fire', 'color' => '#f97316'),
+    array('name' => 'Instrumen & Alat Ukur', 'icon' => 'fa-gauge', 'color' => '#0891b2'),
+    array('name' => 'Ban & Karet (Tire & Rubber)', 'icon' => 'fa-circle', 'color' => '#475569'),
+    array('name' => 'Aksesoris Kabin & Umum', 'icon' => 'fa-truck', 'color' => '#db2777'),
+);
+?>
+<section id="produk" class="container my-5">
+    <h2 class="fw-bold mb-4 text-center">Produk Sparepart Alat Berat</h2>
+    <div class="row row-cols-3 g-4 justify-content-center mx-auto" style="max-width: 720px;">
+        <?php foreach ($product_categories as $category): ?>
+            <div class="col text-center">
+                <a href="<?= site_url('catalog/detail'); ?>" class="product-category-link text-decoration-none d-inline-flex flex-column align-items-center" aria-label="Lihat katalog: <?= html_escape($category['name']); ?>">
+                    <span class="product-category-icon" style="--category-color: <?= html_escape($category['color']); ?>;">
+                        <i class="fa-solid <?= html_escape($category['icon']); ?>" aria-hidden="true"></i>
+                    </span>
+                    <span class="product-category-label fw-semibold text-uppercase"><?= html_escape($category['name']); ?></span>
+                </a>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</section>
 
 <!-- Articles -->
 <section id="artikel" class="container my-5 text-center">
