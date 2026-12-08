@@ -21,7 +21,37 @@ class Catalog extends CI_Controller {
     }
 
     public function detail() {
-        $data['spareparts'] = $this->Sparepart_model->get_all_spareparts();
+        $categories = $this->Sparepart_model->get_categories();
+        $selected_category = NULL;
+        $requested_category_id = $this->input->get('category', TRUE);
+
+        if ($requested_category_id !== NULL) {
+            if (
+                !is_scalar($requested_category_id) ||
+                !ctype_digit((string) $requested_category_id) ||
+                (int) $requested_category_id < 1
+            ) {
+                show_404();
+                return;
+            }
+
+            foreach ($categories as $category) {
+                if ((int) $category->id === (int) $requested_category_id) {
+                    $selected_category = $category;
+                    break;
+                }
+            }
+
+            if ($selected_category === NULL) {
+                show_404();
+                return;
+            }
+        }
+
+        $data['categories'] = $categories;
+        $data['selected_category_id'] = $selected_category ? (int) $selected_category->id : NULL;
+        $data['selected_category_name'] = $selected_category ? $selected_category->category_name : NULL;
+        $data['spareparts'] = $this->Sparepart_model->get_all_spareparts($data['selected_category_id']);
         $this->load->view('template');
         $this->load->view('header');
         $this->load->view('detail_catalog_view', $data);

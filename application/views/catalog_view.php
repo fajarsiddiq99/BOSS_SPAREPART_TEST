@@ -605,7 +605,7 @@ $category_styles = array(
         <?php foreach ($categories as $category): ?>
             <?php $style = isset($category_styles[$category->slug]) ? $category_styles[$category->slug] : array('icon' => 'fa-boxes-stacked', 'color' => '#64748b'); ?>
             <div class="col text-center">
-                <a href="<?= site_url('catalog/detail'); ?>" class="product-category-link text-decoration-none d-inline-flex flex-column align-items-center" aria-label="Lihat katalog: <?= html_escape($category->category_name); ?>">
+                <a href="<?= site_url('catalog/detail') . '?category=' . (int) $category->id; ?>" class="product-category-link text-decoration-none d-inline-flex flex-column align-items-center" aria-label="Lihat katalog: <?= html_escape($category->category_name); ?>">
                     <span class="product-category-icon" style="--category-color: <?= html_escape($style['color']); ?>;">
                         <i class="fa-solid <?= html_escape($style['icon']); ?>" aria-hidden="true"></i>
                     </span>

@@ -8,10 +8,13 @@ class Sparepart_model extends CI_Model {
         $this->load->database();
     }
 
-    public function get_all_spareparts() {
+    public function get_all_spareparts($category_id = NULL) {
         $this->db->select('spareparts.*, categories.category_name');
         $this->db->from('spareparts');
         $this->db->join('categories', 'categories.id = spareparts.category_id', 'left');
+        if ($category_id !== NULL) {
+            $this->db->where('spareparts.category_id', (int) $category_id);
+        }
         $this->db->order_by('spareparts.id', 'DESC');
         return $this->db->get()->result();
     }
