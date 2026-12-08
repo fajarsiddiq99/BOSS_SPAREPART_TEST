@@ -20,7 +20,7 @@
                 <div class="card-body catalog-sparepart-body">
                     <div class="catalog-sparepart-heading">
                         <div class="catalog-sparepart-badges">
-                            <span class="badge bg-secondary"><?= $row->category_name; ?></span>
+                            <span class="badge bg-secondary"><?= html_escape($row->category_name); ?></span>
                             <span class="badge bg-warning text-dark"><?= $row->brand; ?></span>
                         </div>
                         <h5 class="card-title fw-bold text-dark"><?= $row->part_name; ?></h5>

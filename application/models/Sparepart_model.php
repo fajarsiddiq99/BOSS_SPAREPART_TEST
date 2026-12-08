@@ -16,6 +16,18 @@ class Sparepart_model extends CI_Model {
         return $this->db->get()->result();
     }
 
+    public function get_categories() {
+        return $this->db
+            ->order_by('sort_order', 'ASC')
+            ->order_by('id', 'ASC')
+            ->get('categories')
+            ->result();
+    }
+
+    public function category_exists($id) {
+        return $this->db->where('id', (int) $id)->count_all_results('categories') > 0;
+    }
+
     public function get_total_spareparts() {
         return $this->db->count_all('spareparts');
     }

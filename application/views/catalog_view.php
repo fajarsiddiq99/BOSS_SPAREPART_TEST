@@ -581,34 +581,35 @@
 
 <!-- Daftar Produk -->
 <?php
-$product_categories = array(
-    array('name' => 'Kelistrikan (Electrical)', 'icon' => 'fa-bolt', 'color' => '#fd008b'),
-    array('name' => 'Filter (Filtrasi)', 'icon' => 'fa-filter', 'color' => '#f97316'),
-    array('name' => 'Sistem Hidrolik & Pompa Beton', 'icon' => 'fa-water', 'color' => '#0d6efd'),
-    array('name' => 'Mesin (Engine) & Pendingin', 'icon' => 'fa-gear', 'color' => '#dc3545'),
-    array('name' => 'Lifting, Rigging & Tools', 'icon' => 'fa-truck-ramp-box', 'color' => '#8b5cf6'),
-    array('name' => 'Bearing & Seal', 'icon' => 'fa-circle-dot', 'color' => '#e11d48'),
-    array('name' => 'Undercarriage & Fastener', 'icon' => 'fa-link', 'color' => '#64748b'),
-    array('name' => 'Sistem Pengereman (Brake System)', 'icon' => 'fa-circle-stop', 'color' => '#b91c1c'),
-    array('name' => 'Transmisi & Kopling (Drivetrain)', 'icon' => 'fa-gears', 'color' => '#eab308'),
-    array('name' => 'Attachment & Ground Engaging Tools (GET)', 'icon' => 'fa-screwdriver-wrench', 'color' => '#16a34a'),
-    array('name' => 'Konstruksi & Prestressing', 'icon' => 'fa-building', 'color' => '#6366f1'),
-    array('name' => 'Pengelasan (Welding)', 'icon' => 'fa-fire', 'color' => '#f97316'),
-    array('name' => 'Instrumen & Alat Ukur', 'icon' => 'fa-gauge', 'color' => '#0891b2'),
-    array('name' => 'Ban & Karet (Tire & Rubber)', 'icon' => 'fa-circle', 'color' => '#475569'),
-    array('name' => 'Aksesoris Kabin & Umum', 'icon' => 'fa-truck', 'color' => '#db2777'),
+$category_styles = array(
+    'kelistrikan-electrical' => array('icon' => 'fa-bolt', 'color' => '#fd008b'),
+    'filter-filtrasi' => array('icon' => 'fa-filter', 'color' => '#f97316'),
+    'sistem-hidrolik-pompa-beton' => array('icon' => 'fa-water', 'color' => '#0d6efd'),
+    'mesin-engine-pendingin' => array('icon' => 'fa-gear', 'color' => '#dc3545'),
+    'lifting-rigging-tools' => array('icon' => 'fa-truck-ramp-box', 'color' => '#8b5cf6'),
+    'bearing-seal' => array('icon' => 'fa-circle-dot', 'color' => '#e11d48'),
+    'undercarriage-fastener' => array('icon' => 'fa-link', 'color' => '#64748b'),
+    'sistem-pengereman-brake-system' => array('icon' => 'fa-circle-stop', 'color' => '#b91c1c'),
+    'transmisi-kopling-drivetrain' => array('icon' => 'fa-gears', 'color' => '#eab308'),
+    'attachment-ground-engaging-tools-get' => array('icon' => 'fa-screwdriver-wrench', 'color' => '#16a34a'),
+    'konstruksi-prestressing' => array('icon' => 'fa-building', 'color' => '#6366f1'),
+    'pengelasan-welding' => array('icon' => 'fa-fire', 'color' => '#f97316'),
+    'instrumen-alat-ukur' => array('icon' => 'fa-gauge', 'color' => '#0891b2'),
+    'ban-karet-tire-rubber' => array('icon' => 'fa-circle', 'color' => '#475569'),
+    'aksesoris-kabin-umum' => array('icon' => 'fa-truck', 'color' => '#db2777'),
 );
 ?>
 <section id="produk" class="container my-5">
     <h2 class="fw-bold mb-4 text-center">Kategori Produk</h2>
     <div class="row row-cols-3 g-4 justify-content-center mx-auto" style="max-width: 720px;">
-        <?php foreach ($product_categories as $category): ?>
+        <?php foreach ($categories as $category): ?>
+            <?php $style = isset($category_styles[$category->slug]) ? $category_styles[$category->slug] : array('icon' => 'fa-boxes-stacked', 'color' => '#64748b'); ?>
             <div class="col text-center">
-                <a href="<?= site_url('catalog/detail'); ?>" class="product-category-link text-decoration-none d-inline-flex flex-column align-items-center" aria-label="Lihat katalog: <?= html_escape($category['name']); ?>">
-                    <span class="product-category-icon" style="--category-color: <?= html_escape($category['color']); ?>;">
-                        <i class="fa-solid <?= html_escape($category['icon']); ?>" aria-hidden="true"></i>
+                <a href="<?= site_url('catalog/detail'); ?>" class="product-category-link text-decoration-none d-inline-flex flex-column align-items-center" aria-label="Lihat katalog: <?= html_escape($category->category_name); ?>">
+                    <span class="product-category-icon" style="--category-color: <?= html_escape($style['color']); ?>;">
+                        <i class="fa-solid <?= html_escape($style['icon']); ?>" aria-hidden="true"></i>
                     </span>
-                    <span class="product-category-label fw-semibold text-uppercase"><?= html_escape($category['name']); ?></span>
+                    <span class="product-category-label fw-semibold text-uppercase"><?= html_escape($category->category_name); ?></span>
                 </a>
             </div>
         <?php endforeach; ?>

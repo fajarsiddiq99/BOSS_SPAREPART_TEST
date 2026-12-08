@@ -95,7 +95,7 @@
                                 </td>
                                 <td><code><?= $row->part_number; ?></code></td>
                                 <td class="fw-bold"><?= $row->part_name; ?></td>
-                                <td><?= $row->category_name; ?></td>
+                                <td><?= html_escape($row->category_name); ?></td>
                                 <td><span class="badge bg-secondary"><?= $row->brand; ?></span></td>
                                 <td><?= $row->heavy_equipment_model; ?></td>
                                 <td>Rp <?= number_format($row->price, 0, ',', '.'); ?></td>
@@ -135,17 +135,8 @@
                                 <div class="mb-2">
                                     <label for="category-<?= (int) $row->id; ?>" class="form-label">Kategori</label>
                                     <select id="category-<?= (int) $row->id; ?>" name="category_id" class="form-select" required>
-                                        <?php
-                                        $categories = array(
-                                            1 => 'Engine Parts',
-                                            2 => 'Undercarriage',
-                                            3 => 'Hydraulic System',
-                                            4 => 'Filters & Lubricants',
-                                            5 => 'Electrical'
-                                        );
-                                        foreach ($categories as $category_id => $category_name):
-                                        ?>
-                                            <option value="<?= $category_id; ?>" <?= (int) $row->category_id === $category_id ? 'selected' : ''; ?>><?= html_escape($category_name); ?></option>
+                                        <?php foreach ($categories as $category): ?>
+                                            <option value="<?= (int) $category->id; ?>" <?= (int) $row->category_id === (int) $category->id ? 'selected' : ''; ?>><?= html_escape($category->category_name); ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
@@ -311,12 +302,11 @@
                         <div class="mb-2"><label>Nama Part</label><input type="text" name="part_name" class="form-control" required></div>
                         <div class="mb-2">
                             <label>Kategori</label>
-                            <select name="category_id" class="form-select">
-                                <option value="1">Engine Parts</option>
-                                <option value="2">Undercarriage</option>
-                                <option value="3">Hydraulic System</option>
-                                <option value="4">Filters & Lubricants</option>
-                                <option value="5">Electrical</option>
+                            <select name="category_id" class="form-select" required>
+                                <option value="">Pilih kategori</option>
+                                <?php foreach ($categories as $category): ?>
+                                    <option value="<?= (int) $category->id; ?>"><?= html_escape($category->category_name); ?></option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
                         <div class="mb-2"><label>Merek</label><input type="text" name="brand" class="form-control" required></div>

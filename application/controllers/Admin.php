@@ -19,6 +19,7 @@ class Admin extends CI_Controller {
     public function index() {
         $data['total_spareparts'] = $this->Sparepart_model->get_total_spareparts();
         $data['spareparts'] = $this->Sparepart_model->get_all_spareparts();
+        $data['categories'] = $this->Sparepart_model->get_categories();
         $data['articles'] = $this->Article_model->get_all();
         $data['total_articles'] = count($data['articles']);
         $data['user_fullname'] = $this->session->userdata('full_name');
@@ -27,6 +28,13 @@ class Admin extends CI_Controller {
     }
 
     public function add() {
+        $category_id = $this->input->post('category_id');
+        if (!ctype_digit((string) $category_id) || !$this->Sparepart_model->category_exists((int) $category_id)) {
+            $this->session->set_flashdata('error', 'Pilih kategori spare part yang valid.');
+            redirect('admin');
+            return;
+        }
+
         $this->load->library('upload');
         $upload_config = array(
             'upload_path' => FCPATH . 'assets/uploads/spareparts/',
@@ -46,7 +54,7 @@ class Admin extends CI_Controller {
         $data = array(
             'part_number' => $this->input->post('part_number'),
             'part_name' => $this->input->post('part_name'),
-            'category_id' => $this->input->post('category_id'),
+            'category_id' => (int) $category_id,
             'brand' => $this->input->post('brand'),
             'heavy_equipment_model' => $this->input->post('heavy_equipment_model'),
             'price' => $this->input->post('price'),
@@ -86,6 +94,7 @@ class Admin extends CI_Controller {
         if (
             $part_number === '' || $part_name === '' || $brand === '' || $equipment_model === '' ||
             !ctype_digit((string) $category_id) || (int) $category_id < 1 ||
+            !$this->Sparepart_model->category_exists((int) $category_id) ||
             !is_numeric($price) || (float) $price < 0
         ) {
             $this->session->set_flashdata('error', 'Periksa kembali data spare part. Semua kolom wajib diisi dan harga harus valid.');

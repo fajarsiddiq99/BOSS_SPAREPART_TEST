@@ -13,6 +13,7 @@ class Catalog extends CI_Controller {
 
     public function index() {
         $data['articles'] = $this->Article_model->get_recent();
+        $data['categories'] = $this->Sparepart_model->get_categories();
         $this->load->view('template');
         $this->load->view('header');
         $this->load->view('catalog_view', $data);
