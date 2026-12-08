@@ -8,7 +8,7 @@
                 alt=""
             >
         </div>
-        <span class="page-loader__label">Menyiapkan kebutuhan Anda</span>
+        <span class="page-loader__label">Tunggu Sebentar Boss</span>
         <span class="page-loader__progress" aria-hidden="true"><span></span></span>
     </div>
 </div>

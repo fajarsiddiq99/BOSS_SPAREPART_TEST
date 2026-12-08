@@ -600,7 +600,7 @@ $product_categories = array(
 );
 ?>
 <section id="produk" class="container my-5">
-    <h2 class="fw-bold mb-4 text-center">Produk Sparepart Alat Berat</h2>
+    <h2 class="fw-bold mb-4 text-center">Kategori Produk</h2>
     <div class="row row-cols-3 g-4 justify-content-center mx-auto" style="max-width: 720px;">
         <?php foreach ($product_categories as $category): ?>
             <div class="col text-center">
